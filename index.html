@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy New Year IT & CS</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.75);
+            padding: 30px;
+            border-radius: 25px;
+            width: 92%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 0 35px #00d4ff;
+            animation: fadeUp 2s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ffd700;
+            animation: glow 1.2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px gold; }
+            to { text-shadow: 0 0 25px white; }
+        }
+
+        h2 {
+            color: #00d4ff;
+            margin-top: 18px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 18px;
+            color: gold;
+            font-weight: bold;
+        }
+
+        /* FLYERS */
+        .flyer {
+            position: absolute;
+            width: 160px;
+            padding: 12px;
+            background: rgba(255,215,0,0.95);
+            color: black;
+            border-radius: 15px;
+            font-weight: bold;
+            text-align: center;
+            animation: float 6s infinite ease-in-out;
+            box-shadow: 0 0 15px gold;
+        }
+
+        .flyer:nth-child(1) { top: 10%; left: 5%; }
+        .flyer:nth-child(2) { top: 70%; left: 8%; animation-delay: 2s; }
+        .flyer:nth-child(3) { top: 20%; right: 5%; animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* FIREWORK DOTS */
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: gold;
+            border-radius: 50%;
+            animation: explode 1.6s infinite;
+        }
+
+        .firework:nth-child(4) { top: 35%; left: 50%; }
+        .firework:nth-child(5) { top: 60%; left: 75%; }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(7); opacity: 0; }
+        }
+
+        #countdown {
+            font-size: 18px;
+            color: #ffd700;
+            margin-top: 8px;
+        }
+
+        #quote {
+            font-style: italic;
+            color: #00d4ff;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio autoplay loop>
+    <source src="newyear.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FLYERS -->
+<div class="flyer">🎆 Happy New Year 🎆</div>
+<div class="flyer">💻 IT & CS 🎓</div>
+<div class="flyer">🚀 Think • Build • Innovate 🚀</div>
+
+<!-- FIREWORKS -->
+<div class="firework"></div>
+<div class="firework"></div>
+
+<div class="container">
+    <div class="card">
+        <h1>🎉 Happy New Year 2026 🎉</h1>
+
+        <p>
+            To all <span class="highlight">Information Technology</span> and
+            <span class="highlight">Computer Science</span> students —
+            welcome to a year full of innovation, learning, and growth.
+        </p>
+
+        <h2>⏳ Countdown to 2026</h2>
+        <div id="countdown">Loading...</div>
+
+        <h2>💬 Motivation for IT & CS</h2>
+        <p id="quote"></p>
+
+        <h2>🌍 New Year Message</h2>
+        <p>
+            This year, sharpen your skills, master problem-solving,
+            build real projects, and never stop learning.
+            The future belongs to those who <span class="highlight">create technology</span>,
+            not just consume it.
+        </p>
+<div class="footer">
+    — Best Wishes to All IT & CS Students 💻🚀 <br>
+    <span style="color:#00d4ff; font-size:20px; font-weight:bold;">
+        — Rolyne
+    </span>
+</div>
+    </div>
+</div>
+
+<script>
+    /* COUNTDOWN */
+    const newYear = new Date("Jan 1, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = newYear - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            d + " Days " + h + " Hours " + m + " Min " + s + " Sec";
+    }, 1000);
+
+    /* AUTO-CHANGING IT & CS QUOTES */
+    const quotes = [
+        "Code is not just syntax — it is problem solving.",
+        "Learn skills today that will shape the digital future.",
+        "Every expert was once a beginner who never gave up.",
+        "Technology rewards discipline, curiosity, and consistency.",
+        "Build projects, break systems, learn deeply."
+    ];
+
+    let i = 0;
+    setInterval(() => {
+        document.getElementById("quote").innerText = quotes[i];
+        i = (i + 1) % quotes.length;
+    }, 4000);
+</script>
+
+</body>
+</html>
